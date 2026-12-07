@@ -1,0 +1,26 @@
+// BizFlow database schema.
+// Phase 0 contains only the tenant root. Users, roles, products, sales etc. are added
+// in their own phases via migrations.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// A tenant. Every business-owned record in later phases references `businessId`,
+/// and every query is scoped by it on the server.
+model Business {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(120)
+  slug      String   @unique @db.VarChar(80)
+  currency  String   @default("UZS") @db.Char(3)
+  locale    String   @default("uz") @db.VarChar(5)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("businesses")
+}

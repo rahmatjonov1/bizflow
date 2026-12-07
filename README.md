@@ -3,17 +3,18 @@
 Smart Business Management SaaS for small and medium retail businesses: products, inventory,
 sales, customers, expenses, reports, employees and roles.
 
-> **Status:** Phase 0 — Project Foundation. No business features yet.
+> **Status:** Phase 1 — Design System complete (app shell, themes, uz/ru/en).
+> No business features yet.
 
 ## Stack
 
-| Layer    | Technology                                                    |
-| -------- | ------------------------------------------------------------- |
-| Frontend | Next.js (App Router), TypeScript, Tailwind CSS                |
-| Backend  | Node.js, Express 5, TypeScript, Zod                           |
-| Database | PostgreSQL 17, Prisma ORM                                     |
-| Tooling  | npm workspaces, ESLint, Prettier, Vitest, Supertest, Docker   |
-| Planned  | shadcn/ui, Recharts (Phase 1), next-intl uz/ru/en (Phase 1–2) |
+| Layer    | Technology                                                  |
+| -------- | ----------------------------------------------------------- |
+| Frontend | Next.js (App Router), TypeScript, Tailwind CSS 4, shadcn/ui |
+| Backend  | Node.js, Express 5, TypeScript, Zod                         |
+| Database | PostgreSQL 17, Prisma ORM                                   |
+| Tooling  | npm workspaces, ESLint, Prettier, Vitest, Supertest, Docker |
+| UI       | next-intl (uz/ru/en), next-themes, Recharts, lucide-react   |
 
 ## Repository layout
 
@@ -58,7 +59,8 @@ npm run db:migrate
 npm run dev
 ```
 
-- Web: http://localhost:3000
+- Web: http://localhost:3000 (redirects to `/uz`; also `/ru`, `/en`)
+- Design system preview: http://localhost:3000/uz/design
 - API liveness: http://localhost:4000/health
 - API readiness (checks DB): http://localhost:4000/health/ready
 
@@ -79,6 +81,7 @@ npm run dev
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — architecture, conventions, decisions
 - [docs/ROADMAP.md](docs/ROADMAP.md) — development phases
+- [docs/screenshots/phase-1/](docs/screenshots/phase-1/) — UI screenshots (light/dark, desktop/mobile)
 
 ## Security notes
 

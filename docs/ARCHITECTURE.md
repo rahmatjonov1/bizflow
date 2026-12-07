@@ -66,9 +66,51 @@ Conventions:
 
 ## 6. Frontend (`apps/web`)
 
-- Next.js App Router, TypeScript strict, Tailwind CSS.
-- Phase 1 adds: shadcn/ui component library, design tokens, dark/light theme, Recharts.
-- i18n with next-intl (uz default, ru, en) — locale-prefixed routes.
+```
+src/
+  app/[locale]/layout.tsx          root layout: fonts, ThemeProvider, NextIntlClientProvider
+  app/[locale]/(dashboard)/        app shell (sidebar + header) and its pages
+    page.tsx                       dashboard (empty states until real data exists)
+    design/                        living style guide: tokens, components, charts
+    [...section]/                  "coming soon" pages for planned modules + localized 404
+  app/[locale]/not-found.tsx       translated 404
+  proxy.ts                         next-intl locale detection / redirects (Next 16 "proxy")
+  i18n/                            routing, request config, navigation, resolveLocale()
+  messages/{uz,ru,en}.json         translation catalogs (en is the type source)
+  components/ui/                   shadcn/ui primitives (owned code, may be edited)
+  components/layout/               sidebar, header, theme toggle, locale switcher, nav config
+  components/shared/               PageHeader, StatCard, EmptyState, LogoMark
+  components/charts/               AreaTrendChart, BarCompareChart, locale-aware formatters
+```
+
+**Design system**
+
+- shadcn/ui (Radix base, "Nova" preset) on Tailwind CSS 4; tokens are CSS variables in
+  `app/globals.css` — `:root` for light, `.dark` for dark. Components use tokens only
+  (`bg-card`, `text-muted-foreground`…), never raw colors.
+- Neutrals have a faint indigo tint; primary is indigo. `success`, `warning`, `destructive`
+  are reserved for status and always paired with an icon + text.
+- Chart slots `--chart-1…5` are a validated categorical palette (CVD-safe adjacent pairs) with
+  separate light/dark steps. Assign slots in fixed order per entity; multi-series charts always
+  show a legend and tooltip (several light-mode slots are below 3:1 contrast on white).
+- Theme: `next-themes`, class strategy, default `system`, choice persisted in `localStorage`.
+- Font: Geist (latin, latin-ext, cyrillic) via `next/font`, self-hosted at build time.
+
+**Internationalization**
+
+- next-intl, locales `uz` (default), `ru`, `en`, always prefixed (`/uz/...`).
+  `/` redirects using the `Accept-Language` header.
+- Messages are typed from `en.json` (`global.d.ts`): a missing or misspelled key is a compile
+  error. A unit test enforces identical keys and `{placeholders}` across all three catalogs.
+- Numbers, currency (UZS) and dates go through next-intl formatters — never `toLocaleString()`.
+- Every page calls `resolveLocale(params)` which validates the locale and enables static
+  rendering.
+
+**Layout**
+
+- shadcn `Sidebar` (inset variant): collapsible to icons on desktop (state saved in the
+  `sidebar_state` cookie, shortcut Ctrl/⌘+B), off-canvas sheet below 768px that closes after
+  navigation. Navigation is data-driven from `components/layout/nav-config.ts`.
 - API base URL from `NEXT_PUBLIC_API_URL`.
 
 ## 7. Testing
@@ -87,3 +129,8 @@ Conventions:
 | 4   | Health split into liveness/readiness       | Docker/Kubernetes-friendly from day one                |
 | 5   | shadcn/ui, next-intl deferred to Phase 1–2 | Phase 0 is foundation only; avoids premature decisions |
 | 6   | Prisma pinned to exact 7.10.1              | npm `latest` tag points to an 8.0 RC; client is 7.10.1 |
+| 7   | shadcn/ui on Radix primitives              | Accessible, owned source; mature base                  |
+| 8   | next-themes for dark/light                 | No flash of wrong theme; shadcn standard               |
+| 9   | Locale always in the URL                   | Shareable, cacheable links; no hidden locale state     |
+| 10  | Charts via shadcn `chart` + Recharts 3     | Theme tokens drive colors; one wrapper per chart form  |
+| 11  | `useIsMobile` on `useSyncExternalStore`    | Replaces setState-in-effect flagged by React lint      |

@@ -1,0 +1,90 @@
+{
+  "Metadata": {
+    "title": "BizFlow",
+    "description": "Chakana savdo uchun aqlli biznes boshqaruvi"
+  },
+  "Common": {
+    "appName": "BizFlow",
+    "tagline": "Biznes boshqaruvi",
+    "comingSoon": "Tez orada",
+    "demoData": "Namuna maʼlumot",
+    "noData": "Hozircha maʼlumot yoʻq",
+    "skipToContent": "Asosiy kontentga oʻtish"
+  },
+  "Nav": {
+    "groupMain": "Umumiy",
+    "groupOperations": "Operatsiyalar",
+    "groupManagement": "Boshqaruv",
+    "groupSystem": "Tizim",
+    "dashboard": "Boshqaruv paneli",
+    "products": "Mahsulotlar",
+    "inventory": "Ombor",
+    "sales": "Savdo",
+    "customers": "Mijozlar",
+    "expenses": "Xarajatlar",
+    "reports": "Hisobotlar",
+    "employees": "Xodimlar",
+    "settings": "Sozlamalar",
+    "design": "Dizayn tizimi",
+    "toggleSidebar": "Yon panelni ochish/yopish",
+    "breadcrumb": "Navigatsiya yoʻli"
+  },
+  "Theme": {
+    "label": "Mavzu",
+    "light": "Yorugʻ",
+    "dark": "Qorongʻi",
+    "system": "Tizim"
+  },
+  "Locale": {
+    "label": "Til",
+    "uz": "Oʻzbekcha",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "Dashboard": {
+    "title": "Boshqaruv paneli",
+    "subtitle": "Biznesingiz bir qarashda",
+    "revenue": "Tushum",
+    "orders": "Buyurtmalar",
+    "customers": "Mijozlar",
+    "lowStock": "Kam qolgan mahsulotlar",
+    "today": "Bugun",
+    "salesTrend": "Savdo dinamikasi",
+    "salesTrendHint": "Soʻnggi 30 kunlik tushum",
+    "emptyKpiHint": "Savdolar kiritilgach maʼlumot paydo boʻladi.",
+    "emptyChartTitle": "Hozircha savdo yoʻq",
+    "emptyChartBody": "Birinchi savdolardan soʻng grafiklar avtomatik toʻldiriladi."
+  },
+  "Placeholder": {
+    "title": "Bu boʻlim tayyorlanmoqda",
+    "body": "{section} boʻlimi keyingi versiyalarda ishga tushadi.",
+    "back": "Boshqaruv paneliga qaytish"
+  },
+  "Design": {
+    "title": "Dizayn tizimi",
+    "subtitle": "BizFlow boʻylab ishlatiladigan tokenlar va komponentlar",
+    "colors": "Ranglar",
+    "buttons": "Tugmalar",
+    "badges": "Belgilar",
+    "cards": "Kartalar va koʻrsatkichlar",
+    "charts": "Grafiklar",
+    "chartsHint": "Grafik uslubini koʻrsatish uchun namunaviy qiymatlar — biznes maʼlumoti emas.",
+    "areaChart": "Maydonli grafik — bitta qator",
+    "barChart": "Ustunli grafik — ikki qator",
+    "monthlyRevenue": "Oylik tushum",
+    "thisYear": "Shu yil",
+    "lastYear": "Oʻtgan yil",
+    "primary": "Asosiy",
+    "secondary": "Ikkilamchi",
+    "outline": "Chegarali",
+    "ghost": "Shaffof",
+    "destructive": "Xavfli",
+    "link": "Havola",
+    "loading": "Yuklanish holati"
+  },
+  "NotFound": {
+    "title": "Sahifa topilmadi",
+    "body": "Siz izlagan sahifa mavjud emas yoki koʻchirilgan.",
+    "back": "Boshqaruv paneliga oʻtish"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "Metadata": {
+    "title": "BizFlow",
+    "description": "Smart business management for retail"
+  },
+  "Common": {
+    "appName": "BizFlow",
+    "tagline": "Business management",
+    "comingSoon": "Coming soon",
+    "demoData": "Demo data",
+    "noData": "No data yet",
+    "skipToContent": "Skip to content"
+  },
+  "Nav": {
+    "groupMain": "Overview",
+    "groupOperations": "Operations",
+    "groupManagement": "Management",
+    "groupSystem": "System",
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "inventory": "Inventory",
+    "sales": "Sales",
+    "customers": "Customers",
+    "expenses": "Expenses",
+    "reports": "Reports",
+    "employees": "Employees",
+    "settings": "Settings",
+    "design": "Design system",
+    "toggleSidebar": "Toggle sidebar",
+    "breadcrumb": "Breadcrumb"
+  },
+  "Theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "Locale": {
+    "label": "Language",
+    "uz": "Oʻzbekcha",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Your business at a glance",
+    "revenue": "Revenue",
+    "orders": "Orders",
+    "customers": "Customers",
+    "lowStock": "Low stock items",
+    "today": "Today",
+    "salesTrend": "Sales trend",
+    "salesTrendHint": "Revenue over the last 30 days",
+    "emptyKpiHint": "Data appears once sales are recorded.",
+    "emptyChartTitle": "No sales yet",
+    "emptyChartBody": "Charts will fill in automatically after your first sales."
+  },
+  "Placeholder": {
+    "title": "This section is on the way",
+    "body": "{section} will be available in an upcoming release.",
+    "back": "Back to dashboard"
+  },
+  "Design": {
+    "title": "Design system",
+    "subtitle": "Tokens and reusable components used across BizFlow",
+    "colors": "Colors",
+    "buttons": "Buttons",
+    "badges": "Badges",
+    "cards": "Cards & stats",
+    "charts": "Charts",
+    "chartsHint": "Illustrative values for previewing chart styles — not business data.",
+    "areaChart": "Area chart — single series",
+    "barChart": "Bar chart — two series",
+    "monthlyRevenue": "Monthly revenue",
+    "thisYear": "This year",
+    "lastYear": "Last year",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "outline": "Outline",
+    "ghost": "Ghost",
+    "destructive": "Destructive",
+    "link": "Link",
+    "loading": "Loading state"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or was moved.",
+    "back": "Go to dashboard"
+  }
+}
